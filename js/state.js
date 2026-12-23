@@ -73,6 +73,16 @@ export function removeExtra(state, id, now = Date.now()) {
   return { ...state, extras: { ...state.extras, [id]: { ...extra, deleted: true, u: now } } };
 }
 
+// Clears everything. Records are blanked rather than removed so that the
+// reset also wins when merged with an older copy on another device.
+export function resetAll(state, now = Date.now()) {
+  const problems = {};
+  for (const id of Object.keys(state.problems)) problems[id] = { ...blankProblem(), u: now };
+  const extras = {};
+  for (const [id, extra] of Object.entries(state.extras)) extras[id] = { ...extra, deleted: true, u: now };
+  return { v: VERSION, problems, extras };
+}
+
 function mergeRecords(a = {}, b = {}) {
   const out = { ...a };
   for (const [key, rec] of Object.entries(b)) {

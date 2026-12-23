@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LanCode</title>
+  <meta name="description" content="One coding problem a day, picked from a 90-day plan, with a calendar that keeps count.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231b64be'/%3E%3Cpath d='m7 8 4 4-4 4M13 16h4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    // Apply a saved light/dark choice before the first paint.
+    try {
+      var saved = JSON.parse(localStorage.getItem('lancode.ui.v1'));
+      if (saved && (saved.theme === 'light' || saved.theme === 'dark')) {
+        document.documentElement.dataset.theme = saved.theme;
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/today">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="var(--accent)"/>
+          <path d="m7 8 4 4-4 4M13 16h4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>LanCode</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/today" data-route="today">Today</a>
+        <a href="#/progress" data-route="progress">Progress</a>
+        <a href="#/roadmap" data-route="roadmap">Roadmap</a>
+      </nav>
+      <button class="icon-btn" data-action="open-settings" data-fk="settings" aria-label="Settings">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+  <p id="foot" class="foot"></p>
+
+  <dialog id="problem-dialog" class="dialog" aria-labelledby="problem-title"></dialog>
+  <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title"></dialog>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+
+  <noscript><p class="foot">LanCode needs JavaScript to run.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

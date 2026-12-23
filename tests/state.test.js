@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   addExtra, addSolve, emptyState, merge, newerThan, removeExtra, removeSolve,
-  sameState, sanitize, setNote, setRevisit,
+  resetAll, sameState, sanitize, setNote, setRevisit,
 } from '../js/state.js';
 
 test('addSolve records a day once and keeps days sorted', () => {
@@ -98,4 +98,14 @@ test('sanitize drops anything malformed', () => {
   assert.deepEqual(s.extras, { ok: { title: 'Extra', url: '', diff: 'Easy', date: '2026-12-23', deleted: false, u: 5 } });
   assert.deepEqual(sanitize(null), emptyState());
   assert.deepEqual(sanitize('garbage'), emptyState());
+});
+
+test('a reset empties the data and wins over older copies', () => {
+  let s = addSolve(emptyState(), 1, '2026-12-23', { now: 100 });
+  s = setNote(s, 1, 'note', 110);
+  s = addExtra(s, { id: 'x1', title: 'Contest Q1', date: '2026-12-24' }, 120);
+  const reset = resetAll(s, 200);
+  assert.deepEqual(reset.problems[1], { solves: [], help: false, note: '', revisitOn: null, u: 200 });
+  assert.equal(reset.extras.x1.deleted, true);
+  assert.ok(sameState(merge(s, reset), reset));
 });
