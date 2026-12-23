@@ -57,16 +57,16 @@ Every push to `main` redeploys it.
 
 ## Sync across devices
 
-Out of the box, progress is saved in the browser you use. To see the same progress on your laptop and phone, connect a free Firebase project. It stores one small document per signed-in user.
+The site is connected to a Firebase project, so progress follows you between devices once you sign in: open **Settings** (top right) and choose **Sign in with Google** on each device. Until you sign in, progress is saved in the browser you are using.
+
+Firebase stores one small document per signed-in user. To point the site at a different Firebase project, for example in a fork:
 
 1. Go to <https://console.firebase.google.com>, create a project (Google Analytics is not needed).
 2. **Authentication → Sign-in method**: enable **Google**.
 3. **Authentication → Settings → Authorized domains**: add your GitHub Pages domain, for example `lanash-1.github.io`.
 4. **Firestore Database**: create a database in production mode, then open **Rules**, paste the contents of [`firestore.rules`](firestore.rules) and publish.
 5. **Project settings → General → Your apps**: add a **Web** app and copy the `firebaseConfig` object it shows.
-6. Paste that object into [`js/config.js`](js/config.js) in place of `null`, commit and push.
-
-Then open **Settings** on the site (top right) and sign in with Google on each device.
+6. Replace the object in [`js/config.js`](js/config.js) with it, commit and push.
 
 The config values identify your project and are safe to commit. Your data is protected by the rules from step 4, which let each signed-in user read and write only their own document.
 
