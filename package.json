@@ -1,0 +1,11 @@
+{
+  "name": "lancode",
+  "private": true,
+  "type": "module",
+  "description": "Daily DSA problem suggestions and a solve calendar.",
+  "scripts": {
+    "start": "python3 -m http.server 5173",
+    "test": "node --test",
+    "verify-plan": "node tools/verify-plan.mjs"
+  }
+}
